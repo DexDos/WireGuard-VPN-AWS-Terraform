@@ -1,0 +1,6 @@
+*.pub
+*.pem
+vpn-key*
+.terraform/
+tf-*-plan
+*.tfvars
