@@ -8,7 +8,7 @@ data "aws_ssm_parameter" "ubuntu_ami" {
 }
 
 locals {
-  # Если задан custom_ami_id — берем его, иначе берем динамический из SSM
+  # Якщо custom_ami_id заданий - він і обирається
   selected_ami = var.custom_ami_id != "" ? var.custom_ami_id : data.aws_ssm_parameter.ubuntu_ami[0].value
 }
 

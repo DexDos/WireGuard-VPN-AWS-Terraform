@@ -4,3 +4,6 @@ vpn-key*
 .terraform/
 tf-*-plan
 *.tfvars
+*.tfstate
+*.tfstate.*
+client.conf
