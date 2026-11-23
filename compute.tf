@@ -1,14 +1,31 @@
-# Обираємо найбільш актуальну версію Ubuntu LTS 26
-# Можна було б обрати і 24 версію
+# data "aws_ami" "ubuntu" {
+#   most_recent = true
+#   owners = ["099720109477"] // amazon canonical ID
 
-# Requesting SSM ONLY if custom_ami_id isn't set
+#   filter {
+#     name   = "name"
+#     values = ["ubuntu/images/hvm-ssd*/ubuntu-*-${var.ubuntu_version}-amd64-server-*"]
+#   }
+
+#   filter {
+#     name   = "virtualization-type"
+#     values = ["hvm"]
+#   }
+
+#   filter {
+#     name   = "root-device-type"
+#     values = ["ebs"]
+#   }
+# }
+
+# Запитуємо SSM виключно у разі, якщо локальної змінної var.custom_ami_id не встановлено (тернарний оператор)
 data "aws_ssm_parameter" "ubuntu_ami" {
   count = var.custom_ami_id == "" ? 1 : 0
   name  = "/aws/service/canonical/ubuntu/server/${var.ubuntu_version}/stable/current/amd64/hvm/ebs-gp3/ami-id"
 }
 
+# Визначення змінної
 locals {
-  # Якщо custom_ami_id заданий - він і обирається
   selected_ami = var.custom_ami_id != "" ? var.custom_ami_id : data.aws_ssm_parameter.ubuntu_ami[0].value
 }
 
